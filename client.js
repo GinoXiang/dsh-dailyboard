@@ -62,6 +62,20 @@ window.__ModuleLoader__.load({
       historyEmpty: '还没有记录：在「具体当天」给任务添加结果（子任务）后，这里会按天汇总',
       historyPick: '先从左侧选择一个任务',
       historyLoading: '正在读取任务…',
+      archive: '归档',
+      unarchive: '取消归档',
+      archived: '已归档',
+      archiveHint: '归档后该长期任务不再显示在日历和当天视图，记录仍保留在这里',
+      pin: '置顶',
+      unpin: '取消置顶',
+      tabProgress: '进展',
+      archivedTasks: '已归档任务',
+      archivedHint: '归档的任务不显示在日历、周/当天视图和邮件摘要，记录保留在这里',
+      archivedEmpty: '还没有归档的任务',
+      extend: '延长',
+      extendProjectPrompt: '延长到哪一天？（YYYY-MM-DD）',
+      extendRecurringPrompt: '再延长几周？',
+      extendInvalid: '日期或周数无效，未修改',
       reminderTitle: '邮件提醒（任意邮箱）',
       reminderHint: '每天把「今日任务摘要」发到指定邮箱；QQ 邮箱绑定微信提醒会推到微信，也能提醒他人（如合作伙伴或亲属）。',
       reminderEnable: '启用每日提醒',
@@ -277,6 +291,20 @@ window.__ModuleLoader__.load({
       historyEmpty: 'No records yet: add a result (subtask) to the task on the specific-day page and it will show up here, grouped by date',
       historyPick: 'Pick a task on the left first',
       historyLoading: 'Loading tasks…',
+      archive: 'Archive',
+      unarchive: 'Unarchive',
+      archived: 'Archived',
+      archiveHint: 'Archived long-term tasks disappear from the calendar and day views; their records stay here',
+      pin: 'Pin',
+      unpin: 'Unpin',
+      tabProgress: 'Progress',
+      archivedTasks: 'Archived tasks',
+      archivedHint: 'Archived tasks are hidden from the calendar, week/day views and the email digest; their records stay here',
+      archivedEmpty: 'No archived tasks yet',
+      extend: 'Extend',
+      extendProjectPrompt: 'Extend end date to (YYYY-MM-DD)',
+      extendRecurringPrompt: 'Extend by how many weeks?',
+      extendInvalid: 'Invalid date/weeks, nothing changed',
       reminderTitle: 'Email reminder (any mailbox)',
       reminderHint: 'Sends the daily task summary to a mailbox; bind QQ Mail\'s WeChat reminder to get it in WeChat, or remind other people such as partners or relatives.',
       reminderEnable: 'Enable daily reminder',
@@ -559,6 +587,11 @@ window.__ModuleLoader__.load({
       '.tb-nav{display:flex;align-items:center;gap:6px}',
       '.tb-nav-label{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}',
       '.tb-streak{font-size:11px;color:var(--dsw-alias-label-secondary);white-space:nowrap;padding:0 2px}',
+      '.tb-history-entry{appearance:none;display:inline-flex;align-items:center;gap:6px;flex:none;padding:5px 12px;border:1px solid rgba(76,141,255,.16);border-radius:999px;background:#EDF3FE;color:var(--dsw-alias-label-primary,#0F1115);font-size:12px;font-weight:600;line-height:18px;cursor:pointer;box-shadow:none;transition:transform .12s ease,background .12s ease,border-color .12s ease}',
+      '.tb-history-entry:hover{transform:translateY(-1px);background:#E2ECFD;border-color:rgba(76,141,255,.34)}',
+      '.tb-history-entry:active{transform:none;background:#D8E5FC}',
+      '.tb-history-entry svg{display:block;flex:none;color:var(--dsw-alias-brand-primary,#4C8DFF)}',
+      '.tb-history-entry .tb-history-entry-arrow{font-size:12px;line-height:1;color:var(--dsw-alias-brand-primary,#4C8DFF)}',
       '.tb-day-done{position:absolute;right:4px;top:1px;font-size:12px;line-height:13px;font-weight:900;color:#2FBF71;text-shadow:0 0 0 1px rgba(255,255,255,.6)}',
       '.tb-day[data-complete]{background:linear-gradient(180deg,rgba(47,191,113,.20),rgba(47,191,113,.07))}',
       '.tb-day[data-complete] .tb-day-num{color:#1F9D57;font-weight:700}',
@@ -618,6 +651,11 @@ window.__ModuleLoader__.load({
       '.tb-wsubcheck[data-done]{background:#27AE60;border-color:#27AE60}',
       '.tb-wsubtitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary)}',
       '.tb-wsubitem[data-done] .tb-wsubtitle{color:var(--dsw-alias-label-tertiary);text-decoration:line-through}',
+      '.tb-wedit,.tb-waddsub{appearance:none;flex:none;width:16px;height:16px;padding:0;border:none;border-radius:4px;background:transparent;color:var(--dsw-alias-label-tertiary);font-size:11px;line-height:16px;text-align:center;cursor:pointer;opacity:.55}',
+      '.tb-wtask:hover .tb-wedit,.tb-wtask:hover .tb-waddsub{opacity:1}',
+      '.tb-wedit:hover,.tb-waddsub:hover{background:rgba(128,128,128,.16);color:var(--dsw-alias-label-primary)}',
+      '.tb-wsubitem-add{padding-left:20px}',
+      '.tb-wsubitem-add .tb-subtask-input{flex:1 1 auto}',
       '.tb-daytask[data-done] .tb-wtask-title{text-decoration:line-through;color:var(--dsw-alias-label-tertiary)}',
       '.tb-wtask-time{flex:none;font-size:10px;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}',
       '.tb-wcol[data-past] .tb-wtask-time{color:#5A6472}',
@@ -978,6 +1016,8 @@ window.__ModuleLoader__.load({
             doneDates: Array.isArray(entry.doneDates) ? entry.doneDates.filter(isDateKey).slice(-3660) : [],
             subtasks: normalizeProjectSubtasks(entry.subtasks, entry.start),
             scheduled: normalizeProjectSessions(entry.scheduled),
+            archived: entry.archived === true,
+            pinned: entry.pinned === true,
           })
         }
       }
@@ -1019,6 +1059,8 @@ window.__ModuleLoader__.load({
             note: typeof entry.note === 'string' ? entry.note.slice(0, 500) : '',
             doneDates: Array.isArray(entry.doneDates) ? entry.doneDates.filter(isDateKey).slice(-3660) : [],
             subtasks: normalizeProjectSubtasks(entry.subtasks, startDate),
+            archived: entry.archived === true,
+            pinned: entry.pinned === true,
           })
         }
       }
@@ -1081,7 +1123,7 @@ window.__ModuleLoader__.load({
     }
 
     function projectsOn(store, key) {
-      return store.projects.filter((project) => project.start <= key && key <= project.end)
+      return store.projects.filter((project) => project.archived !== true && project.start <= key && key <= project.end)
     }
 
     function withProject(store, project) {
@@ -1265,7 +1307,7 @@ window.__ModuleLoader__.load({
     function recurringOn(store, key) {
       const tasks = Array.isArray(store.recurringTasks) ? store.recurringTasks : []
       return tasks
-        .filter((task) => recurringDates(task).includes(key))
+        .filter((task) => task.archived !== true && recurringDates(task).includes(key))
         .map((task) => ({ task, done: Array.isArray(task.doneDates) && task.doneDates.includes(key) }))
     }
 
@@ -1274,12 +1316,14 @@ window.__ModuleLoader__.load({
       const dates = new Set()
       if (!data) return dates
       for (const project of data.projects || []) {
+        if (project.archived === true) continue
         for (const key of (Array.isArray(project.doneDates) ? project.doneDates : [])) dates.add(key)
       }
       for (const task of data.dailyTasks || []) {
         for (const key of (Array.isArray(task.doneDates) ? task.doneDates : [])) dates.add(key)
       }
       for (const task of data.recurringTasks || []) {
+        if (task.archived === true) continue
         for (const key of (Array.isArray(task.doneDates) ? task.doneDates : [])) dates.add(key)
       }
       for (const [key, slots] of Object.entries(data.dayPlans || {})) {
@@ -1313,7 +1357,7 @@ window.__ModuleLoader__.load({
     /** Completion of the day-scoped tasks (timed + recurring + daily habits). */
     function dayCompletion(data, key) {
       const slots = slotsOn(data, key)
-      const recurring = (data.recurringTasks || []).filter((task) => recurringDates(task).includes(key))
+      const recurring = (data.recurringTasks || []).filter((task) => task.archived !== true && recurringDates(task).includes(key))
       const daily = data.dailyTasks || []
       const total = slots.length + recurring.length + daily.length
       if (total === 0) return { total: 0, done: 0, allDone: false }
@@ -2693,6 +2737,7 @@ window.__ModuleLoader__.load({
       const weekEnd = week[6]
       const segments = []
       for (const project of data.projects) {
+        if (project.archived === true) continue
         if (project.end < weekStart || project.start > weekEnd) continue
         segments.push({
           type: 'project',
@@ -3096,7 +3141,7 @@ window.__ModuleLoader__.load({
         setSelectedId(id)
       }, [])
       const selected = selectedKind === 'project'
-        ? data.projects.find((project) => project.id === selectedId) || null
+        ? data.projects.find((project) => project.id === selectedId && project.archived !== true) || null
         : null
       const slotSelected = selectedKind === 'slot' && selectedSlotDate !== null
         ? slotsOn(data, selectedSlotDate).find((slot) => slot.id === selectedId) || null
@@ -3158,7 +3203,31 @@ window.__ModuleLoader__.load({
           h('span', { key: 'title', className: 'tb-card-title' }, [h(IconCalendar, { key: 'i' }), h('span', { key: 't' }, t('calendar'))]),
           h('span', { key: 'sub', className: 'tb-card-sub' }, t('calendarHint')),
           h('div', { key: 'nav', className: 'tb-card-actions' }, [
-            h(Btn, { key: 'history', variant: 'quiet', onClick: () => onOpenHistory() }, t('historyEntry')),
+            h('button', {
+              key: 'history',
+              type: 'button',
+              className: 'tb-history-entry',
+              title: t('historyHint'),
+              onClick: () => onOpenHistory(),
+            }, [
+              h('svg', {
+                key: 'i',
+                viewBox: '0 0 24 24',
+                width: 14,
+                height: 14,
+                fill: 'none',
+                stroke: 'currentColor',
+                'stroke-width': '2.2',
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round',
+                'aria-hidden': 'true',
+              }, [
+                h('path', { key: 'a', d: 'M3 17l6-6 4 4 8-8' }),
+                h('path', { key: 'b', d: 'M14 7h7v7' }),
+              ]),
+              h('span', { key: 'label' }, t('historyEntry')),
+              h('span', { key: 'arrow', className: 'tb-history-entry-arrow', 'aria-hidden': 'true' }, '→'),
+            ]),
             h('span', { key: 'label', className: 'tb-nav-label' }, monthText(firstMonth)),
             h('span', { key: 'streak', className: 'tb-streak' }, t('completedDays', completedMonthDays, streakDays)),
             h(IconBtn, { key: 'prev', title: t('monthPrev'), onClick: () => props.setCursor(addMonths(firstMonth, -1)) }, h(IconChevron, { dir: 'left' })),
@@ -3337,6 +3406,9 @@ window.__ModuleLoader__.load({
       const onOpenDay = props.onOpenDay
       const onAddSlot = props.onAddSlot
       const showToast = props.showToast
+      const onEditSlot = props.onEditSlot
+      const onEditProject = props.onEditProject
+      const onEditRecurring = props.onEditRecurring
       const end = addDays(weekStart, 6)
 
       // Drag a task row onto another day column to reschedule it. Only timed day
@@ -3344,9 +3416,10 @@ window.__ModuleLoader__.load({
       // its range and is edited from the calendar.
       const [taskDrag, setTaskDrag] = React.useState(null)
       const suppressClickRef = React.useRef(false)
-      // Clicking a task row in the week list expands its subtasks inline
-      // (read-only; editing stays on the specific-day page).
+      // Clicking a task row in the week list expands its subtasks inline. The
+      // week view can also complete subtasks and append new ones for that column's date.
       const [openSubtasks, setOpenSubtasks] = React.useState(() => new Set())
+      const [subtaskDraft, setSubtaskDraft] = React.useState(null) // { owner, ownerId, key, title }
       const subtaskKey = (kind, id) => `${kind}:${id}`
       const toggleSubtaskView = (kind, id) => {
         setOpenSubtasks((previous) => {
@@ -3357,20 +3430,107 @@ window.__ModuleLoader__.load({
           return next
         })
       }
-      const subtaskRowsFor = (kind, id, list) => (Array.isArray(list) ? list : []).map((sub) => h('div', {
-        key: `sub-${kind}-${id}-${sub.id}`,
-        className: 'tb-wsubitem',
-        'data-done': sub.done ? '1' : undefined,
-        title: t('subtasksEditHint'),
-      }, [
-        h('span', {
-          key: 'mark',
-          className: 'tb-wsubcheck',
+      const openSubtaskView = (kind, id) => {
+        setOpenSubtasks((previous) => {
+          if (previous.has(subtaskKey(kind, id))) return previous
+          const next = new Set(previous)
+          next.add(subtaskKey(kind, id))
+          return next
+        })
+      }
+      const changeSubtaskDone = (owner, ownerId, key, subtaskId) => {
+        const apply = (list) => list.map((sub) => (sub.id === subtaskId ? { ...sub, done: sub.done !== true } : sub))
+        update((store) => {
+          if (owner === 'slot') return mutateSlotSubtasks(store, key, ownerId, apply)
+          if (owner === 'project') return mutateProjectSubtasks(store, ownerId, apply)
+          return mutateRecurringSubtasks(store, ownerId, apply)
+        })
+      }
+      const addSubtask = (owner, ownerId, key, rawTitle) => {
+        const clean = String(rawTitle === undefined || rawTitle === null ? '' : rawTitle).trim().slice(0, 200)
+        if (clean === '') return
+        const base = { id: uid('st'), title: clean, done: false }
+        const subtask = owner === 'slot' ? base : { ...base, date: key }
+        update((store) => {
+          const append = (list) => list.concat([subtask])
+          if (owner === 'slot') return mutateSlotSubtasks(store, key, ownerId, append)
+          if (owner === 'project') return mutateProjectSubtasks(store, ownerId, append)
+          return mutateRecurringSubtasks(store, ownerId, append)
+        })
+        setSubtaskDraft(null)
+        openSubtaskView(owner, ownerId)
+      }
+      const draftFor = (owner, ownerId, key) => subtaskDraft !== null
+        && subtaskDraft.owner === owner
+        && subtaskDraft.ownerId === ownerId
+        && subtaskDraft.key === key
+      const subtaskRowsFor = (owner, ownerId, list, key) => {
+        const rows = (Array.isArray(list) ? list : []).map((sub) => h('div', {
+          key: `sub-${owner}-${ownerId}-${sub.id}`,
+          className: 'tb-wsubitem',
           'data-done': sub.done ? '1' : undefined,
-          'aria-hidden': 'true',
-        }, sub.done ? '✓' : ''),
-        h('span', { key: 'title', className: 'tb-wsubtitle' }, sub.title),
-      ]))
+        }, [
+          h('button', {
+            key: 'check',
+            type: 'button',
+            className: 'tb-checkbox tb-checkbox-xs',
+            'data-checked': sub.done ? '1' : undefined,
+            title: t('dailyToggle', sub.done),
+            'aria-label': t('dailyToggle', sub.done),
+            'aria-pressed': sub.done ? 'true' : 'false',
+            onPointerDown: (event) => event.stopPropagation(),
+            onClick: (event) => {
+              event.stopPropagation()
+              changeSubtaskDone(owner, ownerId, key, sub.id)
+            },
+          }, sub.done ? h(IconCheck, { key: 'icon', size: 9 }) : null),
+          h('span', { key: 'title', className: 'tb-wsubtitle' }, sub.title),
+        ]))
+        if (draftFor(owner, ownerId, key)) {
+          rows.push(h('div', { key: '__draft', className: 'tb-wsubitem tb-wsubitem-add' }, [
+            h('span', { key: 'mark', className: 'tb-wsubcheck', 'aria-hidden': 'true' }, '+'),
+            h('input', {
+              key: 'input',
+              className: 'tb-input tb-subtask-input',
+              autoFocus: true,
+              placeholder: t('newSubtaskPlaceholder'),
+              value: subtaskDraft.title,
+              onChange: (event) => setSubtaskDraft({ ...subtaskDraft, title: event.target.value }),
+              onKeyDown: (event) => {
+                if (event.key === 'Enter') addSubtask(owner, ownerId, key, subtaskDraft.title)
+                else if (event.key === 'Escape') setSubtaskDraft(null)
+              },
+              onBlur: () => setSubtaskDraft(null),
+            }),
+          ]))
+        }
+        return rows
+      }
+      const editButton = (onEdit) => h('button', {
+        key: 'edit',
+        type: 'button',
+        className: 'tb-wedit',
+        title: t('projectEdit'),
+        'aria-label': t('projectEdit'),
+        onPointerDown: (event) => event.stopPropagation(),
+        onClick: (event) => {
+          event.stopPropagation()
+          onEdit()
+        },
+      }, '✎')
+      const addSubtaskButton = (owner, ownerId, key) => h('button', {
+        key: 'addsub',
+        type: 'button',
+        className: 'tb-waddsub',
+        title: t('addSubtask'),
+        'aria-label': t('addSubtask'),
+        onPointerDown: (event) => event.stopPropagation(),
+        onClick: (event) => {
+          event.stopPropagation()
+          openSubtaskView(owner, ownerId)
+          setSubtaskDraft({ owner, ownerId, key, title: '' })
+        },
+      }, '+')
 
       const moveSlotTo = (fromKey, id, toKey) => {
         if (fromKey === toKey) return
@@ -3461,13 +3621,14 @@ window.__ModuleLoader__.load({
           const slotSubtasks = Array.isArray(slot.subtasks) ? slot.subtasks : []
           const hasSubtasks = slotSubtasks.length > 0
           const open = openSubtasks.has(subtaskKey('slot', slot.id))
+          const draftHere = draftFor('slot', slot.id, key)
           rows.push(h('div', {
             key: `s-${slot.id}`,
             className: 'tb-wtask',
             'data-done': slot.done ? '1' : undefined,
             'data-draggable': '1',
             'data-has-subs': hasSubtasks ? '1' : undefined,
-            title: hasSubtasks ? t('clickToViewSubtasks') : undefined,
+            title: `${minutesText(slot.start)}–${minutesText(slot.end)} ${slot.title}`,
             onClick: () => {
               if (suppressClickRef.current) {
                 suppressClickRef.current = false
@@ -3491,8 +3652,10 @@ window.__ModuleLoader__.load({
             hasSubtasks
               ? h('span', { key: 'subs', className: 'tb-wsub', title: t('subtaskCount', slotSubtasks.length) }, String(slotSubtasks.length))
               : null,
+            editButton(() => onEditSlot(key, slot)),
+            addSubtaskButton('slot', slot.id, key),
           ]))
-          if (open) rows.push(...subtaskRowsFor('slot', slot.id, slotSubtasks))
+          if (open || draftHere) rows.push(...subtaskRowsFor('slot', slot.id, slotSubtasks, key))
         }
         for (const project of projects) {
           const projectDoneHere = Array.isArray(project.doneDates) && project.doneDates.includes(key)
@@ -3501,13 +3664,14 @@ window.__ModuleLoader__.load({
             : []
           const hasSubtasks = projectSubtasks.length > 0
           const open = openSubtasks.has(subtaskKey('project', project.id))
+          const draftHere = draftFor('project', project.id, key)
           rows.push(h('div', {
             key: `p-${project.id}`,
             className: 'tb-wtask',
             'data-done': projectDoneHere ? '1' : undefined,
             'data-draggable': project.start === project.end ? '1' : undefined,
             'data-has-subs': hasSubtasks ? '1' : undefined,
-            title: hasSubtasks ? t('clickToViewSubtasks') : undefined,
+            title: `${project.title} · ${project.start} → ${project.end}`,
             onClick: () => {
               if (suppressClickRef.current) {
                 suppressClickRef.current = false
@@ -3533,16 +3697,22 @@ window.__ModuleLoader__.load({
             hasSubtasks
               ? h('span', { key: 'subs', className: 'tb-wsub', title: t('subtaskCount', projectSubtasks.length) }, String(projectSubtasks.length))
               : null,
+            editButton(() => onEditProject(project)),
+            addSubtaskButton('project', project.id, key),
           ]))
-          if (open) rows.push(...subtaskRowsFor('project', project.id, projectSubtasks))
+          if (open || draftHere) rows.push(...subtaskRowsFor('project', project.id, projectSubtasks, key))
         }
         for (const entry of recurringOn(data, key)) {
           const task = entry.task
           const daySubtasks = Array.isArray(task.subtasks) ? task.subtasks.filter((sub) => sub.date === key) : []
+          const hasSubtasks = daySubtasks.length > 0
+          const open = openSubtasks.has(subtaskKey('recurring', task.id))
+          const draftHere = draftFor('recurring', task.id, key)
           rows.push(h('div', {
             key: `r-${task.id}`,
             className: 'tb-wtask tb-wtask-recurring',
             'data-done': entry.done ? '1' : undefined,
+            'data-has-subs': hasSubtasks ? '1' : undefined,
             title: recurringSummaryText(t, task),
             onClick: () => {
               if (suppressClickRef.current) {
@@ -3550,8 +3720,14 @@ window.__ModuleLoader__.load({
                 return
               }
               setSelectedDate(key)
+              if (hasSubtasks) toggleSubtaskView('recurring', task.id)
             },
           }, [
+            h('span', {
+              key: 'caret',
+              className: 'tb-wcaret',
+              'aria-hidden': 'true',
+            }, hasSubtasks ? (open ? '▾' : '▸') : ''),
             doneCheck(entry.done, t('slotDone'), () => {
               update((store) => toggleRecurringDoneOn(store, task.id, key))
             }),
@@ -3561,7 +3737,10 @@ window.__ModuleLoader__.load({
             daySubtasks.length > 0
               ? h('span', { key: 'subs', className: 'tb-wsub', title: t('subtaskCount', daySubtasks.length) }, String(daySubtasks.length))
               : null,
+            editButton(() => onEditRecurring(task)),
+            addSubtaskButton('recurring', task.id, key),
           ]))
+          if (open || draftHere) rows.push(...subtaskRowsFor('recurring', task.id, daySubtasks, key))
         }
         return h('div', {
           key,
@@ -4326,6 +4505,9 @@ window.__ModuleLoader__.load({
               setView('day')
             },
             onAddSlot: (key) => props.onOpenAdd('slot', key),
+            onEditSlot: (key, slot) => props.onOpenEditSlot(key, slot),
+            onEditProject: (project) => props.onEditProject(project),
+            onEditRecurring: (task) => props.onOpenEditWeekly(task),
             showToast: props.showToast,
           })
           : h(DayView, {
@@ -4805,6 +4987,7 @@ window.__ModuleLoader__.load({
           },
           onOpenEditSlot: openEditSlot,
           onOpenEditWeekly: openEditWeekly,
+          onEditProject: openEditProject,
           onCreateSlot: createSlotAt,
           onEditArea: () => {
             openAddSlot(selectedDate)
@@ -5213,12 +5396,21 @@ window.__ModuleLoader__.load({
       const store = props.store
       const data = store.data
       const [selected, setSelected] = React.useState(null)
+      const [archivedView, setArchivedView] = React.useState(false)
 
       React.useEffect(() => {
-        if (selected !== null || data === null) return
-        if (data.recurringTasks.length > 0) setSelected({ kind: 'recurring', id: data.recurringTasks[0].id })
-        else if (data.projects.length > 0) setSelected({ kind: 'project', id: data.projects[0].id })
-      }, [selected, data])
+        if (data === null) return
+        const projectPool = (data.projects || []).filter((project) => (project.archived === true) === archivedView)
+        const recurringPool = (data.recurringTasks || []).filter((task) => (task.archived === true) === archivedView)
+        const valid = selected !== null && (
+          (selected.kind === 'recurring' && recurringPool.some((task) => task.id === selected.id))
+          || (selected.kind === 'project' && projectPool.some((project) => project.id === selected.id))
+        )
+        if (valid) return
+        if (recurringPool.length > 0) setSelected({ kind: 'recurring', id: recurringPool[0].id })
+        else if (projectPool.length > 0) setSelected({ kind: 'project', id: projectPool[0].id })
+        else setSelected(null)
+      }, [selected, data, archivedView])
 
       const recordedDates = (task) => {
         const dates = new Set(Array.isArray(task.doneDates) ? task.doneDates : [])
@@ -5235,21 +5427,142 @@ window.__ModuleLoader__.load({
       }
       if (data === null) return null
 
+      const sortPinned = (list) => list.slice().sort((left, right) => (right.pinned === true ? 1 : 0) - (left.pinned === true ? 1 : 0))
+      const archivedProjects = sortPinned(data.projects.filter((project) => project.archived === true))
+      const activeProjects = sortPinned(data.projects.filter((project) => project.archived !== true))
+      const archivedRecurring = sortPinned(data.recurringTasks.filter((task) => task.archived === true))
+      const activeRecurring = sortPinned(data.recurringTasks.filter((task) => task.archived !== true))
+      const projectPool = archivedView ? archivedProjects : activeProjects
+      const recurringPool = archivedView ? archivedRecurring : activeRecurring
+      const archivedCount = archivedProjects.length + archivedRecurring.length
       const task = selected === null ? null : (selected.kind === 'recurring'
-        ? data.recurringTasks.find((item) => item.id === selected.id) || null
-        : data.projects.find((item) => item.id === selected.id) || null)
+        ? recurringPool.find((item) => item.id === selected.id) || null
+        : projectPool.find((item) => item.id === selected.id) || null)
+
+      // Hover-revealed row actions: pin / archive / extend / delete.
+      const miniIcon = (paths) => h('svg', {
+        viewBox: '0 0 24 24',
+        width: 14,
+        height: 14,
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '1.8',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'aria-hidden': 'true',
+      }, paths)
+      const pinIcon = () => miniIcon([h('path', { key: 'p', d: 'M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z' })])
+      const archiveIcon = () => miniIcon([
+        h('rect', { key: 'r', x: 3, y: 4, width: 18, height: 4, rx: 1 }),
+        h('path', { key: 'b', d: 'M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8' }),
+        h('path', { key: 'l', d: 'M10 12h4' }),
+      ])
+      const unarchiveIcon = () => miniIcon([
+        h('rect', { key: 'r', x: 3, y: 4, width: 18, height: 4, rx: 1 }),
+        h('path', { key: 'b', d: 'M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8' }),
+        h('path', { key: 'a', d: 'M12 16v-5M9 13l3-3 3 3' }),
+      ])
+      const extendIcon = () => miniIcon([
+        h('rect', { key: 'r', x: 3, y: 5, width: 18, height: 16, rx: 2 }),
+        h('path', { key: 't', d: 'M8 3v4M16 3v4M3 11h18' }),
+        h('path', { key: 'p', d: 'M12 14v5M9.5 16.5h5' }),
+      ])
+      const trashIcon = () => miniIcon([
+        h('path', { key: 'lid', d: 'M4 7h16' }),
+        h('path', { key: 'body', d: 'M6 7l1 13h10l1-13' }),
+        h('path', { key: 'top', d: 'M9 7V4h6v3' }),
+      ])
+      const actionButton = (key, iconNode, title, onClick, on) => h('button', {
+        key,
+        type: 'button',
+        className: 'tb-hist-action',
+        title,
+        'aria-label': title,
+        'data-on': on ? '1' : undefined,
+        onPointerDown: (event) => event.stopPropagation(),
+        onClick: (event) => {
+          event.stopPropagation()
+          onClick()
+        },
+      }, iconNode)
+      const patchTaskIn = (current, kind, id, patch) => (kind === 'project'
+        ? patchProject(current, id, patch)
+        : patchRecurringTask(current, id, patch))
+      const extendTask = (item, kind) => {
+        if (typeof window === 'undefined' || typeof window.prompt !== 'function') return
+        if (kind === 'project') {
+          const answer = window.prompt(t('extendProjectPrompt'), addDays(item.end, 7))
+          if (answer === null) return
+          const nextEnd = String(answer).trim()
+          if (!isDateKey(nextEnd) || nextEnd < item.start) {
+            if (store && typeof store.showFlash === 'function') store.showFlash(t('extendInvalid'))
+            return
+          }
+          store.update((current) => patchProject(current, item.id, { end: nextEnd }))
+        } else {
+          const answer = window.prompt(t('extendRecurringPrompt'), '4')
+          if (answer === null) return
+          const extraWeeks = Math.round(Number(answer))
+          if (!Number.isFinite(extraWeeks) || extraWeeks <= 0) {
+            if (store && typeof store.showFlash === 'function') store.showFlash(t('extendInvalid'))
+            return
+          }
+          store.update((current) => patchRecurringTask(current, item.id, {
+            weeks: clamp(Math.round(Number(item.weeks) || 1) + extraWeeks, 1, 52),
+          }))
+        }
+        if (store && typeof store.showFlash === 'function') store.showFlash(t('saved'))
+      }
+      const deleteTask = (item, kind) => {
+        if (typeof window === 'undefined' || typeof window.confirm !== 'function') return
+        if (!window.confirm(t('confirmDelete'))) return
+        store.update((current) => (kind === 'project' ? withoutProject(current, item.id) : withoutRecurringTask(current, item.id)))
+        if (store && typeof store.showFlash === 'function') store.showFlash(t('saved'))
+      }
+      const itemActions = (item, kind) => h('span', { key: 'actions', className: 'tb-hist-actions' }, [
+        actionButton(
+          'pin',
+          pinIcon(),
+          item.pinned === true ? t('unpin') : t('pin'),
+          () => store.update((current) => patchTaskIn(current, kind, item.id, { pinned: item.pinned !== true })),
+          item.pinned === true,
+        ),
+        actionButton(
+          'archive',
+          item.archived === true ? unarchiveIcon() : archiveIcon(),
+          item.archived === true ? t('unarchive') : t('archive'),
+          () => store.update((current) => patchTaskIn(current, kind, item.id, { archived: item.archived !== true })),
+          item.archived === true,
+        ),
+        actionButton('extend', extendIcon(), t('extend'), () => extendTask(item, kind)),
+        actionButton('delete', trashIcon(), t('delete'), () => deleteTask(item, kind)),
+      ])
+      const pinnedMark = (item) => (item.pinned === true
+        ? h('span', { key: 'pinmark', className: 'tb-hist-pin', 'aria-hidden': 'true' }, pinIcon())
+        : null)
 
       const items = (list, kind) => list.map((item) => {
         const active = selected !== null && selected.kind === kind && selected.id === item.id
-        return h('button', {
+        const pick = () => setSelected({ kind, id: item.id })
+        return h('div', {
           key: `${kind}-${item.id}`,
-          type: 'button',
           className: 'tb-hist-item',
+          role: 'button',
+          tabIndex: 0,
           'data-active': active ? '1' : undefined,
-          onClick: () => setSelected({ kind, id: item.id }),
+          onClick: pick,
+          onKeyDown: (event) => {
+            if (event.target !== event.currentTarget) return
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
+              pick()
+            }
+          },
         }, [
           h('span', { key: 'dot', className: 'tb-wdot', style: { background: item.color } }),
           h('span', { key: 'title', className: 'tb-hist-item-title' }, taskName(item)),
+          pinnedMark(item),
+          itemActions(item, kind),
           h('span', { key: 'count', className: 'tb-hist-item-count' }, t('historyRecorded', recordedDates(item).size)),
         ])
       })
@@ -5325,7 +5638,10 @@ window.__ModuleLoader__.load({
           }
         }
         if (task !== null) appendTask(task, selected.kind)
-        else {
+        else if (archivedView) {
+          for (const entry of archivedRecurring) appendTask(entry, 'recurring')
+          for (const entry of archivedProjects) appendTask(entry, 'project')
+        } else {
           for (const entry of data.recurringTasks) appendTask(entry, 'recurring')
           for (const entry of data.projects) appendTask(entry, 'project')
         }
@@ -5346,24 +5662,45 @@ window.__ModuleLoader__.load({
       return h('section', { key: 'hist', className: 'tb-card' }, [
         h('div', { key: 'head', className: 'tb-card-head' }, [
           h('span', { key: 'title', className: 'tb-card-title' }, [h(IconList, { key: 'i' }), h('span', { key: 't' }, t('historyTitle'))]),
-          h('span', { key: 'sub', className: 'tb-card-sub' }, t('historyHint')),
+          h('div', { key: 'tabs', className: 'tb-hist-tabs' }, [
+            h(Btn, {
+              key: 'progress',
+              variant: archivedView ? undefined : 'primary',
+              onClick: () => setArchivedView(false),
+            }, t('tabProgress')),
+            h(Btn, {
+              key: 'archived',
+              variant: archivedView ? 'primary' : undefined,
+              onClick: () => setArchivedView(true),
+            }, archivedCount > 0 ? `${t('archivedTasks')} (${archivedCount})` : t('archivedTasks')),
+          ]),
+          h('span', { key: 'sub', className: 'tb-card-sub' }, archivedView ? t('archivedHint') : t('historyHint')),
           h('div', { key: 'actions', className: 'tb-card-actions' }, [
             h(Btn, { key: 'csv', variant: 'quiet', onClick: exportCsv }, t('exportCsv')),
           ]),
         ]),
         h('div', { key: 'body', className: 'tb-history' }, [
-          h('div', { key: 'side', className: 'tb-hist-side' }, [
-            data.recurringTasks.length === 0 ? null : h('div', { key: 'rec-title', className: 'tb-hist-group' }, t('historyRecurring')),
-            ...items(data.recurringTasks, 'recurring'),
-            data.projects.length === 0 ? null : h('div', { key: 'proj-title', className: 'tb-hist-group' }, t('historyProjects')),
-            ...items(data.projects, 'project'),
-          ]),
+          h('div', { key: 'side', className: 'tb-hist-side' }, archivedView
+            ? [
+              archivedCount === 0 ? h('div', { key: 'arch-empty', className: 'tb-empty' }, t('archivedEmpty')) : null,
+              archivedRecurring.length === 0 ? null : h('div', { key: 'rec-title', className: 'tb-hist-group' }, t('historyRecurring')),
+              ...items(archivedRecurring, 'recurring'),
+              archivedProjects.length === 0 ? null : h('div', { key: 'proj-title', className: 'tb-hist-group' }, t('historyProjects')),
+              ...items(archivedProjects, 'project'),
+            ]
+            : [
+              activeRecurring.length === 0 ? null : h('div', { key: 'rec-title', className: 'tb-hist-group' }, t('historyRecurring')),
+              ...items(activeRecurring, 'recurring'),
+              activeProjects.length === 0 ? null : h('div', { key: 'proj-title', className: 'tb-hist-group' }, t('historyProjects')),
+              ...items(activeProjects, 'project'),
+            ]),
           h('div', { key: 'main', className: 'tb-hist-main' }, [
             task === null
-              ? h('div', { key: 'pick', className: 'tb-empty' }, t('historyPick'))
+              ? h('div', { key: 'pick', className: 'tb-empty' }, archivedView ? (archivedCount === 0 ? t('archivedEmpty') : t('historyPick')) : t('historyPick'))
               : h('div', { key: 'task-head', className: 'tb-hist-task' }, [
                 h('span', { key: 'dot', className: 'tb-wdot', style: { background: task.color } }),
                 h('span', { key: 'title', className: 'tb-hist-task-title' }, task.title),
+                task.pinned === true ? pinnedMark(task) : null,
                 h('span', { key: 'sub', className: 'tb-card-sub' }, selected.kind === 'recurring'
                   ? recurringSummaryText(t, task)
                   : `${task.start} → ${task.end}`),
@@ -5438,7 +5775,20 @@ window.__ModuleLoader__.load({
       '.tb-hist-item[data-active]{border-color:var(--dsw-alias-border-l2,rgba(128,128,128,.35));background:var(--dsw-alias-bg-layer-2)}',
       '.tb-hist-item-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
       '.tb-hist-item-count{flex:none;font-size:10px;color:var(--dsw-alias-label-tertiary)}',
+      '.tb-hist-actions{flex:none;display:flex;gap:1px;opacity:0;transition:opacity .12s}',
+      '.tb-hist-item:hover .tb-hist-actions,.tb-hist-item[data-active] .tb-hist-actions{opacity:1}',
+      '.tb-hist-action{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:none;border-radius:4px;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer}',
+      '.tb-hist-action:hover{background:rgba(128,128,128,.18);color:var(--dsw-alias-label-primary)}',
+      '.tb-hist-action[data-on]{color:var(--dsw-alias-brand-primary,#4C8DFF)}',
+      '.tb-hist-pin{flex:none;display:inline-flex;align-items:center;color:var(--dsw-alias-brand-primary,#4C8DFF)}',
+      '.tb-hist-archived-entry{appearance:none;display:flex;align-items:center;gap:6px;width:100%;margin-top:8px;padding:4px 6px;border:1px dashed var(--dsw-alias-border-l2,rgba(128,128,128,.35));border-radius:6px;background:transparent;color:var(--dsw-alias-label-tertiary);font-size:11px;line-height:18px;cursor:pointer}',
+      '.tb-hist-archived-entry:hover{border-color:var(--dsw-alias-brand-primary,#4C8DFF);color:var(--dsw-alias-label-primary)}',
+      '.tb-hist-archived-entry .tb-hist-item-count{margin-left:auto}',
+      '.tb-hist-item[data-archived]{opacity:.62}',
+      '.tb-hist-badge{flex:none;padding:0 5px;border-radius:4px;background:rgba(128,128,128,.16);color:var(--dsw-alias-label-tertiary);font-size:10px;line-height:14px;white-space:nowrap}',
       '.tb-hist-main{flex:1;min-width:0}',
+      '.tb-hist-tabs{display:flex;gap:6px;margin-left:4px}',
+      '.tb-hist-item:hover .tb-hist-item-count,.tb-hist-item[data-active] .tb-hist-item-count{display:none}',
       '.tb-hist-task{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0 8px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(128,128,128,.18));margin-bottom:8px}',
       '.tb-hist-task-title{font-weight:600;font-size:14px}',
       '.tb-hist-rows{display:flex;flex-direction:column;max-height:68vh;overflow:auto}',

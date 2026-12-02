@@ -342,6 +342,8 @@ function sanitizeProject(raw) {
     doneDates: sanitizeDoneDates(raw.doneDates),
     subtasks: sanitizeProjectSubtasks(raw.subtasks, from),
     scheduled: sanitizeProjectSessions(raw.scheduled),
+    archived: raw.archived === true,
+    pinned: raw.pinned === true,
   }
 }
 
@@ -389,6 +391,8 @@ function sanitizeRecurringTask(raw) {
     audience: cleanAudience(raw.audience),
     doneDates: sanitizeDoneDates(raw.doneDates),
     subtasks: sanitizeProjectSubtasks(raw.subtasks, startDate),
+    archived: raw.archived === true,
+    pinned: raw.pinned === true,
   }
 }
 
@@ -1881,7 +1885,7 @@ async function buildDigestEmail() {
     lines.push(`- ${clockText(slot.start)} ${slot.title}${results.length > 0 ? `（${results.join('、')}）` : ''}${slot.done ? ' ✅' : ''}`)
   }
 
-  const recurring = (data.recurringTasks || []).filter((task) => recurringDatesFor(task).includes(today))
+  const recurring = (data.recurringTasks || []).filter((task) => task.archived !== true && recurringDatesFor(task).includes(today))
   lines.push('', `【周期任务】${recurring.length === 0 ? '无' : ''}`)
   for (const task of recurring) {
     total += 1
@@ -1891,7 +1895,7 @@ async function buildDigestEmail() {
     lines.push(`- ${task.title}${results.length > 0 ? `：${results.join('、')}` : ''}${done ? ' ✅' : ''}`)
   }
 
-  const projects = (data.projects || []).filter((project) => project.start <= today && today <= project.end)
+  const projects = (data.projects || []).filter((project) => project.archived !== true && project.start <= today && today <= project.end)
   lines.push('', `【长期任务】${projects.length === 0 ? '无' : ''}`)
   for (const project of projects) {
     total += 1
