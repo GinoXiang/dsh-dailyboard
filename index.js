@@ -1,8 +1,9 @@
 // dsh-dailyboard - host half.
 //
 // The browser half (client.js) owns every pixel. This module owns durable state
-// and AI extraction, exposed over three same-origin, loopback-only POST routes
-// under `/task-board`:
+// and AI extraction, exposed over same-origin, loopback-only POST routes under
+// `/task-board`. DSH admits each route with `auth: 'required'`; the plugin also
+// keeps its own loopback/Host/Origin guard.
 //
 //   POST /task-board/load     {}                -> { data: Store, warning }
 //   POST /task-board/save     { data: Store }   -> { savedAt }
@@ -729,8 +730,8 @@ async function readJsonBody(req) {
   return parsed
 }
 
-// Local-only endpoint: loopback socket, loopback Host header, and a same-origin
-// check whenever the browser sends an Origin header.
+// Defence in depth after DSH route admission: loopback socket, loopback Host
+// header, and a same-origin check whenever the browser sends an Origin header.
 function guard(req, res) {
   if (!isLoopbackAddress(req.socket && req.socket.remoteAddress)) {
     sendJson(res, 403, { ok: false, code: 'forbidden', error: 'loopback only' })
@@ -2179,14 +2180,16 @@ async function handleExtract(ctx, body) {
 // --- plugin --------------------------------------------------------------
 
 /**
- * Register the three routes on the web surface. Every route registration is a
- * cordis effect, so an unloading plugin unregisters its handlers.
+ * Register the HTTP routes on the web surface. Every route registration is a
+ * cordis effect, so an unloading plugin unregisters its handlers. `auth:
+ * 'required'` makes DSH admit only authenticated peers (DSH >= 0.2.3).
  */
 function registerRoutes(ctx, webServer, fiber) {
   const register = (routePath, run) => {
     fiber.effect(() => webServer.register({
       kind: 'exact',
       path: `${ROUTE_PREFIX}${routePath}`,
+      auth: 'required',
       handler: routeHandler(run),
     }))
   }

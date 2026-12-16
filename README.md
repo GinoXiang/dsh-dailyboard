@@ -52,7 +52,7 @@ DailyBoard 是 DSH Web GUI 的日常工作任务板：单月日历（完整自�
 
 ## 安装
 
-插件需要 DSH `>= 0.2.1-rc.2`。任选一种：
+插件需要 DSH `>= 0.2.3`。任选一种：
 
 ```sh
 # 从 npm 安装（发布后可用）
@@ -68,7 +68,7 @@ dsh plugin --profile web add github:GinoXiang/dsh-dailyboard
 
 - 只读写 `<DSH_HOME>/task-board/data.json` 一个 JSON 文件（默认 `~/.dsh/task-board/data.json`）；卸载插件不会删除该文件。
 - AI 提取只在点击「AI 提取」时调用一次当前配置的默认模型，不会后台自动请求；不发送文件内容，只发送输入框里的文本。
-- Host 端提供三个本地 HTTP 接口（`/task-board/load`、`/task-board/save`、`/task-board/extract`），仅接受回环地址与同源请求，只支持 POST，请求体上限 2 MB。
+- Host 端提供本地 HTTP 接口（任务读写、AI 提取、邮件提醒），注册时向 DSH 声明路由认证（`auth: 'required'`），并仅接受回环地址与同源 POST 请求，请求体上限 2 MB。
 - 无第三方运行时依赖；客户端使用 DSH Web GUI 自带的 React 与主题 token。
 
 ## 开发

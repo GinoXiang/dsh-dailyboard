@@ -52,13 +52,13 @@ dsh plugin --profile web add dsh-dailyboard
 dsh plugin --profile web add github:GinoXiang/dsh-dailyboard
 ```
 
-Requires DSH `>= 0.2.1-rc.2`. Restart DSH or refresh the Web GUI after installing; a "DailyBoard" icon appears in the sidebar.
+Requires DSH `>= 0.2.3`. Restart DSH or refresh the Web GUI after installing; a "DailyBoard" icon appears in the sidebar.
 
 ## Data and permissions
 
 - Reads and writes only `<DSH_HOME>/task-board/data.json` (default `~/.dsh/task-board/data.json`).
 - The default model is called once per explicit AI-extract click; nothing is fetched in the background and no file content is sent.
-- Three local HTTP endpoints (`/task-board/load`, `/task-board/save`, `/task-board/extract`) accept loopback, same-origin POST requests only, with a 2 MB body cap.
+- Local HTTP endpoints (task load/save, AI extract, reminder load/save/test) declare DSH route authentication (`auth: 'required'`) and accept only loopback, same-origin POST requests, with a 2 MB body cap.
 - No third-party runtime dependencies; the client uses the React instance and theme tokens provided by the DSH Web GUI.
 
 ## License
