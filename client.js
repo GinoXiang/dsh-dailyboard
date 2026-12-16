@@ -592,6 +592,7 @@ window.__ModuleLoader__.load({
       '.tb-history-entry:active{transform:none;background:#D8E5FC}',
       '.tb-history-entry svg{display:block;flex:none;color:var(--dsw-alias-brand-primary,#4C8DFF)}',
       '.tb-history-entry .tb-history-entry-arrow{font-size:12px;line-height:1;color:var(--dsw-alias-brand-primary,#4C8DFF)}',
+      '.tb-week-history-entry{margin-left:auto}',
       '.tb-day-done{position:absolute;right:4px;top:1px;font-size:12px;line-height:13px;font-weight:900;color:#2FBF71;text-shadow:0 0 0 1px rgba(255,255,255,.6)}',
       '.tb-day[data-complete]{background:linear-gradient(180deg,rgba(47,191,113,.20),rgba(47,191,113,.07))}',
       '.tb-day[data-complete] .tb-day-num{color:#1F9D57;font-weight:700}',
@@ -3004,7 +3005,6 @@ window.__ModuleLoader__.load({
       const selectedDate = props.selectedDate
       const setSelectedDate = props.setSelectedDate
       const onOpenDay = props.onOpenDay
-      const onOpenHistory = props.onOpenHistory
       const onEditProject = props.onEditProject
       const onEditSlot = props.onEditSlot
       const showToast = props.showToast
@@ -3203,31 +3203,6 @@ window.__ModuleLoader__.load({
           h('span', { key: 'title', className: 'tb-card-title' }, [h(IconCalendar, { key: 'i' }), h('span', { key: 't' }, t('calendar'))]),
           h('span', { key: 'sub', className: 'tb-card-sub' }, t('calendarHint')),
           h('div', { key: 'nav', className: 'tb-card-actions' }, [
-            h('button', {
-              key: 'history',
-              type: 'button',
-              className: 'tb-history-entry',
-              title: t('historyHint'),
-              onClick: () => onOpenHistory(),
-            }, [
-              h('svg', {
-                key: 'i',
-                viewBox: '0 0 24 24',
-                width: 14,
-                height: 14,
-                fill: 'none',
-                stroke: 'currentColor',
-                'stroke-width': '2.2',
-                'stroke-linecap': 'round',
-                'stroke-linejoin': 'round',
-                'aria-hidden': 'true',
-              }, [
-                h('path', { key: 'a', d: 'M3 17l6-6 4 4 8-8' }),
-                h('path', { key: 'b', d: 'M14 7h7v7' }),
-              ]),
-              h('span', { key: 'label' }, t('historyEntry')),
-              h('span', { key: 'arrow', className: 'tb-history-entry-arrow', 'aria-hidden': 'true' }, '→'),
-            ]),
             h('span', { key: 'label', className: 'tb-nav-label' }, monthText(firstMonth)),
             h('span', { key: 'streak', className: 'tb-streak' }, t('completedDays', completedMonthDays, streakDays)),
             h(IconBtn, { key: 'prev', title: t('monthPrev'), onClick: () => props.setCursor(addMonths(firstMonth, -1)) }, h(IconChevron, { dir: 'left' })),
@@ -3409,6 +3384,7 @@ window.__ModuleLoader__.load({
       const onEditSlot = props.onEditSlot
       const onEditProject = props.onEditProject
       const onEditRecurring = props.onEditRecurring
+      const onOpenHistory = props.onOpenHistory
       const end = addDays(weekStart, 6)
 
       // Drag a task row onto another day column to reschedule it. Only timed day
@@ -3788,6 +3764,31 @@ window.__ModuleLoader__.load({
             h(Btn, { key: 'today', variant: 'quiet', onClick: () => setWeekStart(startOfWeek(today)) }, t('today')),
           ]),
           h('span', { key: 'hint', className: 'tb-hint' }, t('weekDragHint')),
+          typeof onOpenHistory === 'function' ? h('button', {
+            key: 'history',
+            type: 'button',
+            className: 'tb-history-entry tb-week-history-entry',
+            title: t('historyHint'),
+            onClick: () => onOpenHistory(),
+          }, [
+            h('svg', {
+              key: 'i',
+              viewBox: '0 0 24 24',
+              width: 14,
+              height: 14,
+              fill: 'none',
+              stroke: 'currentColor',
+              'stroke-width': '2.2',
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
+              'aria-hidden': 'true',
+            }, [
+              h('path', { key: 'a', d: 'M3 17l6-6 4 4 8-8' }),
+              h('path', { key: 'b', d: 'M14 7h7v7' }),
+            ]),
+            h('span', { key: 'label' }, t('historyEntry')),
+            h('span', { key: 'arrow', className: 'tb-history-entry-arrow', 'aria-hidden': 'true' }, '→'),
+          ]) : null,
         ]),
         h('div', { key: 'grid', className: 'tb-weekgrid' }, columns),
         taskDrag === null ? null : h('div', {
@@ -4509,6 +4510,7 @@ window.__ModuleLoader__.load({
             onEditProject: (project) => props.onEditProject(project),
             onEditRecurring: (task) => props.onOpenEditWeekly(task),
             showToast: props.showToast,
+            onOpenHistory: props.onOpenHistory,
           })
           : h(DayView, {
             key: 'day',
@@ -4954,7 +4956,6 @@ window.__ModuleLoader__.load({
             setSelectedDate(key)
             setWorkView('day')
           },
-          onOpenHistory: () => setPageView('history'),
           onEditProject: openEditProject,
           onEditSlot: openEditSlot,
           showToast: store.showFlash,
@@ -4987,6 +4988,7 @@ window.__ModuleLoader__.load({
           },
           onOpenEditSlot: openEditSlot,
           onOpenEditWeekly: openEditWeekly,
+          onOpenHistory: () => setPageView('history'),
           onEditProject: openEditProject,
           onCreateSlot: createSlotAt,
           onEditArea: () => {
@@ -5675,9 +5677,6 @@ window.__ModuleLoader__.load({
             }, archivedCount > 0 ? `${t('archivedTasks')} (${archivedCount})` : t('archivedTasks')),
           ]),
           h('span', { key: 'sub', className: 'tb-card-sub' }, archivedView ? t('archivedHint') : t('historyHint')),
-          h('div', { key: 'actions', className: 'tb-card-actions' }, [
-            h(Btn, { key: 'csv', variant: 'quiet', onClick: exportCsv }, t('exportCsv')),
-          ]),
         ]),
         h('div', { key: 'body', className: 'tb-history' }, [
           h('div', { key: 'side', className: 'tb-hist-side' }, archivedView
@@ -5704,6 +5703,9 @@ window.__ModuleLoader__.load({
                 h('span', { key: 'sub', className: 'tb-card-sub' }, selected.kind === 'recurring'
                   ? recurringSummaryText(t, task)
                   : `${task.start} → ${task.end}`),
+                h('div', { key: 'actions', className: 'tb-hist-task-actions' }, [
+                  h(Btn, { key: 'csv', variant: 'quiet', onClick: exportCsv }, t('exportCsv')),
+                ]),
               ]),
             task === null || rows.length > 0 ? null : h('div', { key: 'empty', className: 'tb-empty' }, t('historyEmpty')),
             task === null ? null : h('div', { key: 'rows', className: 'tb-hist-rows' }, rows),
@@ -5791,6 +5793,7 @@ window.__ModuleLoader__.load({
       '.tb-hist-item:hover .tb-hist-item-count,.tb-hist-item[data-active] .tb-hist-item-count{display:none}',
       '.tb-hist-task{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0 8px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(128,128,128,.18));margin-bottom:8px}',
       '.tb-hist-task-title{font-weight:600;font-size:14px}',
+      '.tb-hist-task-actions{margin-left:auto;display:flex;align-items:center;gap:6px}',
       '.tb-hist-rows{display:flex;flex-direction:column;max-height:68vh;overflow:auto}',
       '.tb-hist-row{display:flex;align-items:baseline;gap:8px;padding:5px 4px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(128,128,128,.12));font-size:12px;line-height:18px}',
       '.tb-hist-date{flex:none;width:104px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}',
