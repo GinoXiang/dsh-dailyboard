@@ -52,7 +52,7 @@ dsh plugin --profile web add dsh-dailyboard
 dsh plugin --profile web add github:GinoXiang/dsh-dailyboard
 ```
 
-Requires DSH `>= 0.2.3`. Restart DSH or refresh the Web GUI after installing; a "DailyBoard" icon appears in the sidebar.
+Supports DSH `>= 0.2.3 < 0.5.0` (verified on `0.4.0-rc.2`). Restart DSH or refresh the Web GUI after installing; a "DailyBoard" icon appears in the sidebar.
 
 ## Data and permissions
 
