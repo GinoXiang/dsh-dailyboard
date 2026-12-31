@@ -21,7 +21,7 @@ DailyBoard — a daily work task board for the DSH Web GUI: a calendar showing o
   <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/progress.png" width="400" alt="Long-term progress" />
 </p>
 
-> All text, task information and personal information in the screenshots is covered with white blocks.
+> Task details, dates and personal information in the screenshots is covered with white blocks; feature names and interface labels remain visible.
 
 ## Features
 

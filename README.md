@@ -21,7 +21,7 @@ DailyBoard 是 DSH Web GUI 的日常工作任务板：单月日历（完整自�
   <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/progress.png" width="400" alt="长期任务进展" />
 </p>
 
-> 截图中的文字、任务信息与个人信息均已用白色色块遮盖。
+> 截图中的任务信息、日期与个人信息均已用白色色块遮盖；功能名称与界面文案保留。
 
 ## 功能
 
