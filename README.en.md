@@ -7,17 +7,25 @@
 DailyBoard — a daily work task board for the DSH Web GUI: a calendar showing one complete month, a daily checklist, week and day work views with a draggable 24-hour timeline, recurring and long-term task progress, **a daily email reminder that can be pushed to WeChat and used to remind other people such as partners or relatives**, and AI extraction of tasks from natural language.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/calendar.png" width="520" alt="One-month calendar with AI task extraction" />
+  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/overview.png" width="760" alt="Overview: KPI cards and AI task extraction" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/calendar.png" width="520" alt="Calendar and daily habits" />
 </p>
 <p align="center">
   <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/week-view.png" width="400" alt="Task list (week view)" />
   <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/day-view.png" width="400" alt="Specific day (24-hour timeline)" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/calendar-detail.png" width="640" alt="Calendar timeline bars: past-day shading and completion marks" />
+  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/calendar-detail.png" width="400" alt="Calendar detail" />
+  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/progress.png" width="400" alt="Long-term progress" />
 </p>
+
+> All text, task information and personal information in the screenshots is covered with white blocks.
+
 ## Features
 
+- **Overview dashboard** — four KPI cards show today's progress, active days this month (completed days and streak), daily habits, and active long-term/recurring plans; switch between Overview and Progress; the Quick Add button in the AI extraction card opens a drawer to create a long-term task, daily habit, day task or recurring task.
 - **Calendar (one month)** — a complete calendar month (with the padding days of the first and last weeks; prev/next buttons switch months). Every long-term task is drawn as a colored timeline bar across its date range, and a timed day task is drawn as a single-day bar on its date (long-term tasks pack first, five lanes per week row with an expand button to show every task; recurring daily tasks are not drawn on the calendar). Bars are split per week, double-clicking a long-term bar enters drag mode (move the body, drag either end to resize), and days before today are rendered as a hazy gray band with fine diagonal hatching and a white glass-like outline. Selecting any bar shows that task's subtasks.
 - **Completion rewards on the calendar** — completed work leaves a visible trace: the completed day itself turns solid green on a project bar and shows a large check, a dimmed bar with a check for finished timed tasks; a green check appears in the corner of any date with completions, and a date whose day-scoped tasks (timed + recurring + daily) are all done gets a pale-green background and a star; the calendar header shows "N days done this month · X-day streak", and checking a task plays a small pop animation.
 - **Daily tasks** — recurring daily habits in a rounded-square checkbox list (green filled with a white check when done); add, rename and delete.

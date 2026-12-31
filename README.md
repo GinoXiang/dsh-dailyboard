@@ -7,18 +7,25 @@
 DailyBoard 是 DSH Web GUI 的日常工作任务板：单月日历（完整自然月）、日常清单、每天工作视图与可拖拽的 24 小时时间轴，支持周期任务、长期任务进展、**可推到微信、也能提醒他人（如合作伙伴或亲属）的每日邮件提醒**，并可用自然语言让 AI 提取任务。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/calendar.png" width="520" alt="单月日历与 AI 任务提取" />
+  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/overview.png" width="760" alt="任务总览：指标卡与 AI 任务提取" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/calendar.png" width="520" alt="月历与日常清单" />
 </p>
 <p align="center">
   <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/week-view.png" width="400" alt="任务列表（周视图）" />
   <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/day-view.png" width="400" alt="具体当天（24 小时时间轴）" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/calendar-detail.png" width="640" alt="日历时间条细节：已度过日期与完成勾选" />
+  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/calendar-detail.png" width="400" alt="月历细节" />
+  <img src="https://raw.githubusercontent.com/GinoXiang/dsh-dailyboard/main/assets/screenshots/progress.png" width="400" alt="长期任务进展" />
 </p>
+
+> 截图中的文字、任务信息与个人信息均已用白色色块遮盖。
 
 ## 功能
 
+- **任务总览看板**：顶部四个指标卡显示今日进度、本月活跃（本月完成天数与连续天数）、日常习惯和长期与周期；可在「任务总览 / 长期进展」间切换；「AI 任务提取」卡片右侧的「快速新建」可展开新建长期任务、日常习惯、当天任务和周期任务。
 - **单月日历**：完整自然月网格（含月初/月末补齐的周，左右按钮切换上/下月）；每个长期任务按起止日期画成一条彩色时间条，当天的定时任务也会作为单日条画在对应日期上（长期任务优先排布，每周最多显示 5 行，点「还有 N 项」可展开显示全部；日常任务不显示在日历上）。跨周自动分段；双击长期任务线条进入拖动模式（拖线身移动日期、拖两端改长度）；已度过的日期段用浅灰雾面 + 细斜纹 + 白色毛玻璃描边标出；单击任一条线可查看该任务的子任务。
 - **完成激励（日历可见）**：完成的任务会在日历上留下痕迹——长期任务的已完成日期段在当天整段变绿并显示大对勾，定时任务完成后条变淡并带 ✓；有完成记录的日期格右上角出现绿色对勾，当天任务（定时 / 周期 / 日常）全部完成时日期格变成淡绿底 + ★；标题栏显示「本月完成 N 天 · 连续 X 天」，勾选完成时还有一个小弹跳动画。
 - **日常任务**：每天重复的习惯清单，圆角方块勾选框（完成时绿色实心 + 白色对勾）；可增删改。
